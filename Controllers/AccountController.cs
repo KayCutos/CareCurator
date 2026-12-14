@@ -112,7 +112,7 @@ namespace CareCurator.Controllers
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(password),
                 Role         = "customer",
                 Status       = "active",
-                CreatedAt    = DateTime.Now
+                CreatedAt    = DateTime.UtcNow
             };
 
             _context.Users.Add(newUser);
