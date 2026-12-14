@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CareCurator.Models;
 
+/// <summary>Thông tin dịch vụ chăm sóc mà khách hàng có thể đặt lịch.</summary>
 public partial class Service
 {
     public long ServiceId { get; set; }

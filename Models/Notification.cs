@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 namespace CareCurator.Models;
 
+/// <summary>Thông báo trong ứng dụng được gửi đến một người dùng.</summary>
 public partial class Notification
 {
     public long NotificationId { get; set; }

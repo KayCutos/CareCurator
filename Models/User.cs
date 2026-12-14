@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 namespace CareCurator.Models;
 
+/// <summary>Tài khoản người dùng, bao gồm khách hàng, nhân viên và quản trị viên.</summary>
 public partial class User
 {
     public long UserId { get; set; }

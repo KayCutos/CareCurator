@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CareCurator.Controllers
 {
+    // Hiển thị danh sách dịch vụ và thông tin chi tiết cho từng dịch vụ.
     public class ServiceController : Controller
     {
         private readonly CareCuratorContext _context;

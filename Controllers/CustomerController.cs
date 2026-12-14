@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CareCurator.Controllers
 {
+    // Xử lý chức năng dành cho khách hàng như khiếu nại, đánh giá và hồ sơ cá nhân.
     public class CustomerController : Controller
     {
         private readonly CareCuratorContext _context;

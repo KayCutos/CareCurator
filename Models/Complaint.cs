@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 namespace CareCurator.Models;
 
+/// <summary>Biểu diễn khiếu nại của khách hàng đối với một lượt đặt dịch vụ.</summary>
 public partial class Complaint
 {
     public long ComplaintId { get; set; }

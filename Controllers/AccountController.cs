@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CareCurator.Controllers
 {
+    // Xử lý đăng nhập, đăng ký và đăng xuất; lưu vai trò người dùng trong session.
     public class AccountController : Controller
     {
         private readonly CareCuratorContext _context;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 namespace CareCurator.Models;
 
+/// <summary>Biểu diễn một lượt đặt dịch vụ của khách hàng.</summary>
 public partial class Booking
 {
     public long BookingId { get; set; }

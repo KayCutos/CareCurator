@@ -6,6 +6,7 @@ using System.IO;
 
 namespace CareCurator.Controllers
 {
+    // Khu vực quản trị: thống kê, quản lý người dùng, dịch vụ, lịch đặt và thông báo.
     public class AdminController : Controller
     {
         private readonly CareCuratorContext _context;

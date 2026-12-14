@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CareCurator.Controllers
 {
+    // Quản lý luồng đặt lịch, xem lịch cá nhân và hủy lịch của khách hàng.
     public class BookingController : Controller
     {
         private readonly CareCuratorContext _context;
@@ -71,6 +72,18 @@ namespace CareCurator.Controllers
             if (employeeId.HasValue && employeeId.Value > 0)
             {
                 booking.EmployeeId = employeeId.Value;
+            }
+            else
+            {
+                booking.EmployeeId = await _context.EmployeeProfiles
+                    .Where(profile =>
+                        profile.IsAvailable &&
+                        profile.Employee.Status == "active" &&
+                        profile.Employee.Role == "employee")
+                    .OrderByDescending(profile => profile.Rating)
+                    .ThenBy(profile => profile.EmployeeId)
+                    .Select(profile => (long?)profile.EmployeeId)
+                    .FirstOrDefaultAsync();
             }
 
             _context.Bookings.Add(booking);

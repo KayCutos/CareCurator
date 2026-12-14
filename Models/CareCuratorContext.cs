@@ -4,6 +4,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CareCurator.Models;
 
+/// <summary>
+/// Lớp DbContext của Entity Framework Core.
+/// Ánh xạ các model sang các bảng cơ sở dữ liệu và cấu hình quan hệ dữ liệu.
+/// </summary>
 public partial class CareCuratorContext : DbContext
 {
     public CareCuratorContext()
@@ -47,7 +51,14 @@ public partial class CareCuratorContext : DbContext
         {
             entity.HasKey(e => e.BookingId).HasName("PK__bookings__5DE3A5B15C939F32");
 
-            entity.ToTable("bookings", tb => tb.HasTrigger("trg_auto_assign_employee"));
+            if (Database.IsSqlServer())
+            {
+                entity.ToTable("bookings", tb => tb.HasTrigger("trg_auto_assign_employee"));
+            }
+            else
+            {
+                entity.ToTable("bookings");
+            }
 
             entity.Property(e => e.BookingId).HasColumnName("booking_id");
             entity.Property(e => e.Address).HasColumnName("address");
@@ -109,7 +120,7 @@ public partial class CareCuratorContext : DbContext
                 .HasDefaultValue(true)
                 .HasColumnName("is_available");
             entity.Property(e => e.Rating)
-                .HasDefaultValue(50m)
+                .HasDefaultValue(5m)
                 .HasColumnType("decimal(3, 2)")
                 .HasColumnName("rating");
             entity.Property(e => e.Skills).HasColumnName("skills");
@@ -206,7 +217,7 @@ public partial class CareCuratorContext : DbContext
 
             entity.Property(e => e.UserId).HasColumnName("user_id");
             entity.Property(e => e.CreatedAt)
-                .HasDefaultValueSql("(getdate())")
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnName("created_at");
             entity.Property(e => e.Email)
                 .HasMaxLength(150)

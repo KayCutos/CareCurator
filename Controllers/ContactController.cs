@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CareCurator.Controllers
 {
+    // Xử lý trang liên hệ và lưu hoặc gửi thông tin liên hệ từ khách hàng.
     public class ContactController : Controller
     {
         private readonly CareCuratorContext _context;

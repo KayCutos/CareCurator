@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 namespace CareCurator.Models;
 
+/// <summary>Hồ sơ ứng tuyển được khách hàng hoặc ứng viên gửi vào hệ thống.</summary>
 public partial class RecruitmentApplication
 {
     public long ApplicationId { get; set; }

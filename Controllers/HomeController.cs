@@ -9,6 +9,7 @@ using System.IO;
 
 namespace CareCurator.Controllers
 {
+    // Điều khiển trang chủ, hồ sơ tuyển dụng và các trang công khai của ứng dụng.
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;

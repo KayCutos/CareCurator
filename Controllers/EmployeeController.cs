@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CareCurator.Controllers
 {
+    // Cung cấp dashboard và các thao tác dành riêng cho nhân viên chăm sóc.
     public class EmployeeController : Controller
     {
         private readonly CareCuratorContext _context;

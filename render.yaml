@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: carecurator-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: carecurator-demo-db
+          property: connectionString
+
+databases:
+  - name: carecurator-demo-db
+    databaseName: carecurator
+    user: carecurator
+    plan: free
+    ipAllowList: []
